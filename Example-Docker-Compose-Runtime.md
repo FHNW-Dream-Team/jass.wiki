@@ -3,7 +3,6 @@ Example production environment using MariaDB and Traefik.
 `docker-compose.yml`
 ```yml
 version: "2"
-
 services:
   db:
     image: mariadb
