@@ -75,3 +75,17 @@ DB_DATABASE=
 
 PHPMYADMIN_DOMAIN=
 ```
+
+The `docker-compose.yml` uses `to_https`, which is setup in the `docker-compose.yml` of Traefik. Add following to labels:
+
+`docker-compose.yml`
+```ini
+version: "2"
+services:
+  traefik:
+    ...
+    labels:
+      ...
+      - traefik.http.middlewares.to_https.redirectscheme.scheme=https
+      ...
+```
